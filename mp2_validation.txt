@@ -6,14 +6,14 @@
       Cited: 01_red_headed_league.txt
       Expected: 01_red_headed_league.txt
       Facts matched: 0/5
-      Latency: 3383ms
+      Latency: 3311ms
 
   ✓ q2_speckled_band_murder_weapon
       Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
       Cited: 02_speckled_band.txt
       Expected: 02_speckled_band.txt
-      Facts matched: 0/6
-      Latency: 2661ms
+      Facts matched: 1/6
+      Latency: 3038ms
 
   Source-match: 2/2
 
@@ -24,20 +24,20 @@
       Cited: 05_scandal_in_bohemia.txt
       Expected: 05_scandal_in_bohemia.txt
       Facts matched: 2/3
-      Latency: 2378ms
+      Latency: 2331ms
 
   ✓ q4_engineers_thumb_offer
       Q: How much did Colonel Lysander Stark offer Victor Hatherley for the job, and what conditions came with the offer?
       Cited: 04_engineers_thumb.txt
       Expected: 04_engineers_thumb.txt
-      Facts matched: 2/4
-      Latency: 2331ms
+      Facts matched: 4/4
+      Latency: 2686ms
 
   ✓ q5_blue_carbuncle_gem_trail
       Q: How did the stolen blue carbuncle get from the Countess of Morcar's room at the Hotel Cosmopolitan into the goose that Henry Baker received?
       Cited: 03_blue_carbuncle.txt
       Expected: 03_blue_carbuncle.txt
       Facts matched: 0/6
-      Latency: 2480ms
+      Latency: 2361ms
 
   Source-match: 3/3
