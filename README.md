@@ -11,6 +11,8 @@ A small retrieval-augmented Q&A script: it chunks five Sherlock Holmes story sum
 | `data/predefined_questions.jsonl` | The two given validation questions |
 | `data/learner_questions.jsonl` | My three questions |
 | `mp2_validation.txt` | Output of `python mp2_rag.py validate` |
+| `mp2_qa_pairs.py` | Writes the five Q&A pairs with full answers and retrieved chunks |
+| `mp2_qa_pairs.md` | Its output |
 | `mp2_reflection.md` | Reflection |
 
 ## Run it (Windows, PowerShell)
@@ -24,6 +26,7 @@ copy .env.example .env      # then put your OpenAI key in .env
 python mp2_rag.py ingest    # build the Qdrant collection (once)
 python mp2_rag.py ask       # interactive questions
 python mp2_rag.py validate  # run all five questions
+python mp2_qa_pairs.py      # write full answers to mp2_qa_pairs.md
 ```
 
 On Mac/Linux use `source .venv/bin/activate` and `cp` instead of `copy`.

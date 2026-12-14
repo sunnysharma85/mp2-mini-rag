@@ -1,0 +1,43 @@
+
+  Validating 2 questions from predefined_questions.jsonl…
+
+  ✓ q1_red_headed_league_assistant
+      Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
+      Cited: 01_red_headed_league.txt
+      Expected: 01_red_headed_league.txt
+      Facts matched: 0/5
+      Latency: 3383ms
+
+  ✓ q2_speckled_band_murder_weapon
+      Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
+      Cited: 02_speckled_band.txt
+      Expected: 02_speckled_band.txt
+      Facts matched: 0/6
+      Latency: 2661ms
+
+  Source-match: 2/2
+
+  Validating 3 questions from learner_questions.jsonl…
+
+  ✓ q3_scandal_bohemia_alias
+      Q: What false name did the King of Bohemia use when he first visited Holmes?
+      Cited: 05_scandal_in_bohemia.txt
+      Expected: 05_scandal_in_bohemia.txt
+      Facts matched: 2/3
+      Latency: 2378ms
+
+  ✓ q4_engineers_thumb_offer
+      Q: How much did Colonel Lysander Stark offer Victor Hatherley for the job, and what conditions came with the offer?
+      Cited: 04_engineers_thumb.txt
+      Expected: 04_engineers_thumb.txt
+      Facts matched: 2/4
+      Latency: 2331ms
+
+  ✓ q5_blue_carbuncle_gem_trail
+      Q: How did the stolen blue carbuncle get from the Countess of Morcar's room at the Hotel Cosmopolitan into the goose that Henry Baker received?
+      Cited: 03_blue_carbuncle.txt
+      Expected: 03_blue_carbuncle.txt
+      Facts matched: 0/6
+      Latency: 2480ms
+
+  Source-match: 3/3
