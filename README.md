@@ -19,7 +19,7 @@ A small retrieval-augmented Q&A script: it chunks five Sherlock Holmes story sum
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env      # then edit .env with your OpenAI key and Qdrant URL/key
+copy .env.example .env      # then put your OpenAI key in .env
 
 python mp2_rag.py ingest    # build the Qdrant collection (once)
 python mp2_rag.py ask       # interactive questions
@@ -27,6 +27,8 @@ python mp2_rag.py validate  # run all five questions
 ```
 
 On Mac/Linux use `source .venv/bin/activate` and `cp` instead of `copy`.
+
+**Qdrant:** no setup needed by default. If `QDRANT_URL` isn't set, the script uses Qdrant's local mode and saves the collection in `qdrant_data/`. To use Qdrant Cloud or Docker instead, set `QDRANT_URL` (and `QDRANT_API_KEY` for Cloud) in `.env`.
 
 ## Design notes
 

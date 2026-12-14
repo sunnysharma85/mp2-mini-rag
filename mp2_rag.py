@@ -10,12 +10,14 @@ Usage:
     python mp2_rag.py ask       # interactive Q&A
     python mp2_rag.py validate  # run the predefined + my own questions
 
-Credentials come from a .env file next to this script (OPENAI_API_KEY,
-QDRANT_URL, QDRANT_API_KEY), loaded with python-dotenv so it also works on
-Windows, where `source .env` isn't available.
+Credentials come from a .env file next to this script, loaded with
+python-dotenv so it also works on Windows (no `source .env` needed).
+Only OPENAI_API_KEY is required. QDRANT_URL / QDRANT_API_KEY are optional:
+without them, Qdrant runs in local mode and stores data in ./qdrant_data.
 """
 from __future__ import annotations
 
+import atexit
 import json
 import os
 import re
@@ -48,11 +50,17 @@ TARGET_CHUNK_SIZE = 500   # characters
 CHUNK_OVERLAP     = 80    # characters
 MAX_HEADER_LEN    = 60    # longest line still treated as a section header
 
+QDRANT_LOCAL_PATH = Path(__file__).parent / "qdrant_data"
+
 openai = OpenAI()
-qdrant = QdrantClient(
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ.get("QDRANT_API_KEY"),
-)
+# Use Qdrant Cloud/Docker if QDRANT_URL is set; otherwise fall back to Qdrant's
+# local mode, which stores the collection in a folder next to this script.
+# (Not ":memory:" — ingest and validate are separate runs, so data must persist.)
+if os.environ.get("QDRANT_URL"):
+    qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"))
+else:
+    qdrant = QdrantClient(path=str(QDRANT_LOCAL_PATH))
+atexit.register(qdrant.close)   # close cleanly so local mode doesn't warn on exit
 
 
 # ─── Step 1: Load the corpus ────────────────────────────────────────────
