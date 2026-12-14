@@ -185,10 +185,19 @@ def ingest_chunks(chunks: list[dict[str, Any]]) -> None:
     texts = [f"{c['title']} — {c['section']}\n{c['text']}" for c in chunks]
     vectors = embed_texts(texts)
     points = [
-        PointStruct(id=str(uuid.uuid4()), vector=vector, payload=chunk)
+        PointStruct(id=chunk_id(chunk), vector=vector, payload=chunk)
         for chunk, vector in zip(chunks, vectors)
     ]
     qdrant.upsert(collection_name=COLLECTION_NAME, points=points)
+    stored = qdrant.count(collection_name=COLLECTION_NAME).count
+    print(f"  {stored} points stored in '{COLLECTION_NAME}'")
+
+
+def chunk_id(chunk: dict[str, Any]) -> str:
+    """Stable ID from the chunk's content, so re-ingesting overwrites a chunk
+    instead of adding a duplicate (random uuid4 IDs let duplicates pile up)."""
+    key = f"{chunk['source']}|{chunk['section']}|{chunk['text']}"
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, key))
 
 
 # ─── Step 6: Retrieve ───────────────────────────────────────────────────
